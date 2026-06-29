@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>
+            World Cup Game Explainer
+        </title>
+        <style>
+            body {
+                background-color: rgb(5, 112, 41);
+                color: white;
+                font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif
+            }
+            #questionInput {
+                width: 600px;
+                height: 25px;
+                background-color: white;
+                border-color: black;
+                border-width: 2px;
+            }
+            #submitInput {
+                width: 75px;
+                height: 32px;
+                background-color: white;
+                border-color: black;
+                border-width: 2px;
+            }
+            #answerOutput {
+                position: absolute;
+                top: 200px;
+                left: 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>World Cup Game Explainer! &#x26BD;</h1>
+        <p style="font-size: large; text-align: center; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif">
+            Ask anything to learn about the FIFA World Cup! All information is from <a href="https://www.usatoday.com/story/sports/soccer/worldcup/2026/06/21/world-cup-2026-explained-what-to-know/90614450007/">usatoday.com.</a>
+        </p>
+        <form id="questionForm">
+            <input autocomplete="off" name="question" placeholder="Ask a question" type="text" id="questionInput">
+            <input type="submit" value="Submit" name="submit" id="submitInput">
+            <div>
+                <output name="answer" type="text" id="answerOutput"></output>
+            </div>
+        </form>
+        <script>
+            document.getElementById('questionForm').addEventListener('submit', function(event) {
+                event.preventDefault();
+                const question = document.getElementById('questionInput').value;
+                const output = document.getElementById('answerOutput');
+                output.textContent = 'You asked: ' + question;
+                const keywordMap = {
+                yellow_card: ["yellow"],
+                red_card: ["red"],
+                rules: ["rules"],
+                FIFA_World_Cup: ["FIFA World Cup"],
+                duration: ["duration", "how long is a match"],
+                stoppage_time: ["stoppage time"],
+                hydration_breaks: ["hydration breaks"],
+                tie: ["tie"],
+                group_stage: ["group stage"],
+                knockout_stage: ["knockout stage"],
+                video_assistant_referee: ["VAR"]
+                };
+
+            function getResponseForQuestion(input) {
+                const lowerInput = input.toLowerCase();
+                const matched = [];
+
+            for (const [topic, keywords] of Object.entries(keywordMap)) {
+                const isMatch = keywords.some(kw => {
+                const regex = new RegExp(`\\b${kw}\\b`, "i");
+                return regex.test(lowerInput);
+            });
+            if (isMatch) matched.push(topic);
+            }
+
+            if (matched.length === 0) return "Sorry, I didn't understand your question.";
+
+            // Use matched topics to route to the right answer
+            if (matched.includes("yellow_card")) return "A yellow card is a warning given for minor offenses, such as committing a foul. Two yellow cards means a player is kicked out of the match. Hope this helps!";
+            if (matched.includes("red_card")) return "A red card kicks a player out of a match. This happens if a player has violent behavior or intentionally gives a disadvantage to their team. The team will have one less player for the rest of the match. Hope this helps!";
+            if (matched.includes("rules")) return "There are a few rules a player must follow. They must not commit significant fouls, argue with officials, intentionally waste time, act violently, deny goal-scoring opportunities, or cover their mouths during confrontations. They must follow these rules in order to avoid picking up cards and getting kicked out."
+            if (matched.includes("FIFA_World_Cup")) return "The first game was on June 11, and the last game will be on July 19. Enjoy watching!";
+            if (matched.includes("duration")) return "A match is at least 90 minutes. 'Stoppage time' makes a match longer than 90 minutes. Enjoy watching!";
+            if (matched.includes("stoppage_time")) return "That's a good question! Stoppage time is the extra time that players were not actively playing. Referees keep track of the amount of time and add that time to the end of each half.";
+            if (matched.includes("hydration_breaks")) return "That's a good question! Hydration breaks happen at the 22-minute mark of each half and last for three minutes. You should keep hydrated as well!💧 ";
+            if (matched.includes("tie")) return "That's a good question! In the group stage, the match ends in a draw, which results in one point for each team. In the knockout stage, there is 30 extra minutes of playing time. If the match still remains tied, there is a penalty kick shootout, in which each team gets five kicks with a different player against the opposing goalkeeper. Whoever has the most goals at the end of this wins.";
+            if (matched.includes("group_stage")) return "The 48 teams are split into 12 groups of four teams each. Each team gets three points for a win, one point for a draw (when a match ends in a tie), and zero points for a loss. The first- and second-place teams from each group advance to the knockout round, along with the eight best third-place teams. Hope this helps!";
+            if (matched.includes("knockout_stage")) return "Any team that loses leaves the tournament. However, the two teams that lose in the semifinal play in a third-place game before the final. May the best team win!🏆";
+            if (matched.includes("video_assistant_referee")) return "That's a great question! VAR stands for video assistant referee. Officials watch the match on multiple camera feeds. If they spot a mistake, they alert the referee. The referee either accepts the recommendation and changes the call or walks over to a monitor on the sideline and watches the replay before deciding. To signal a sideline review, a referee draws a rectangle in the air with their fingers. Hope this helps!"
+            }
+            // Call the function and display the result directly here
+            output.textContent = getResponseForQuestion(question);
+            });
+        </script>
+    </body>
+</html>
